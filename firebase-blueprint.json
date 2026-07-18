@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and contact details.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full legal name of the patient"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Primary contact email address"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "description": "Contact phone number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Record creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Record update timestamp"
+        }
+      },
+      "required": ["fullName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Clinical Booking",
+      "description": "Doctor appointment request submitted by the patient.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "The UID of the user who owns this booking"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Name of the patient for this appointment"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "description": "Phone number for appointment notifications"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address for booking confirmation"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "The clinical department selected"
+        },
+        "doctor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The specialist selected"
+        },
+        "preferredDate": {
+          "type": "string",
+          "description": "The clinical schedule date requested"
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "The preferred time slot"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "cancelled"],
+          "description": "Current status of the booking request"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Booking submission timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phone",
+        "email",
+        "department",
+        "doctor",
+        "preferredDate",
+        "preferredTime",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of patient user profiles mapped by auth UIDs"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Clinical appointments submitted by patients"
+    }
+  }
+}
